@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #141413;
+  --color-ember: #d97757;
+  --color-paper: #faf9f5;
+  --color-ink-soft: #1f1f1d;
+  --color-paper-dim: #efede4;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+}
+
+html {
+  scroll-behavior: auto;
+  /* Keep in-page anchors clear of the fixed header */
+  scroll-padding-block-start: 5rem;
+  color-scheme: dark;
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ember);
+  outline-offset: 3px;
+}
+
+/* Dotted texture borrowed from the Sorta wordmark */
+.dots {
+  background-image: radial-gradient(currentColor 1px, transparent 1.5px);
+  background-size: 18px 18px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* ---------- Site navigation (one nav tree, popover when narrow) ---------- */
+
+.site-header .menu-button {
+  anchor-name: --menu-button;
+}
+
+.site-header .site-menu {
+  position: fixed;
+  inset: auto;
+  /* Fallback for browsers without anchor positioning, then the anchored value */
+  inset-block-start: 4.5rem;
+  inset-block-start: anchor(--menu-button bottom);
+  inset-inline-end: 1rem;
+  inline-size: min(80dvw, 20rem);
+  max-block-size: calc(100dvh - 6rem);
+  margin: 0.75rem 0 0;
+  overflow: auto;
+  padding: 0.5rem;
+  border: 1px solid rgb(250 249 245 / 0.15);
+  border-radius: 1rem;
+  background: var(--color-ink-soft);
+  color: var(--color-paper);
+  list-style: none;
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.5);
+}
+
+.site-header .site-menu a {
+  display: block;
+  padding: 0.75rem 1rem;
+  border-radius: 0.625rem;
+}
+
+.site-header .site-menu a:hover {
+  background: rgb(250 249 245 / 0.08);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header .site-menu[popover] {
+    transition:
+      opacity 0.2s ease-out,
+      translate 0.2s ease-out,
+      display 0.2s,
+      overlay 0.2s;
+    transition-behavior: allow-discrete;
+    opacity: 0;
+    translate: 0 -0.5rem;
+  }
+  .site-header .site-menu[popover]:is(:popover-open, .\:popover-open) {
+    opacity: 1;
+    translate: 0 0;
+    @starting-style {
+      opacity: 0;
+      translate: 0 -0.5rem;
+    }
+  }
+}
+
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+/* Wide layout: the same list becomes an inline nav.
+   The extra specificity keeps it visible before script removes the popover attribute. */
+@media (min-width: 64rem) {
+  .site-header .menu-button {
+    display: none;
+  }
+  .site-header .site-menu,
+  .site-header .site-menu[popover]:not(:popover-open) {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    inline-size: auto;
+    max-block-size: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+    opacity: 1;
+    translate: none;
+  }
+  .site-header .site-menu a {
+    padding: 0.5rem 0.875rem;
+    font-size: 0.9375rem;
+  }
+}
+
+/* ---------- Scroll-driven story effects (progressive enhancement) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes reveal-up {
+      from {
+        opacity: 0;
+        translate: 0 2.5rem;
+      }
+    }
+
+    .reveal {
+      animation: reveal-up auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    /* Tagline finale: all words share the section's named view timeline */
+    .tagline-scene {
+      view-timeline: --tagline block;
+    }
+
+    @keyframes settle-word {
+      from {
+        translate: var(--from-x) var(--from-y);
+        rotate: var(--from-r);
+        opacity: 0.2;
+      }
+    }
+
+    .tagline-piece {
+      animation: settle-word auto ease-out backwards;
+      animation-timeline: --tagline;
+      animation-range: entry 15% cover 45%;
+    }
+
+    @keyframes sort-stream {
+      from {
+        translate: var(--stream-shift) 0;
+        opacity: 0;
+      }
+    }
+
+    .tagline-stream {
+      animation: sort-stream auto ease-out backwards;
+      animation-timeline: --tagline;
+      animation-range: cover 30% cover 50%;
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress {
+      display: block;
+      transform-origin: 0 50%;
+      animation: grow-progress auto linear;
+      animation-timeline: scroll(root);
+    }
+  }
+}
