@@ -23,9 +23,9 @@ export default function OnTheGround() {
   return (
     <section id="on-the-ground" aria-labelledby="ground-title" className="relative overflow-hidden py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <ChapterHeading number="02" kicker="On the ground" title="Take Twende Green." id="ground-title">
+        <ChapterHeading number="02" kicker="On the ground" title="" id="ground-title">
           <p>
-            For a growing recycler like Twende Green, these challenges aren&rsquo;t abstract.
+            For growing recycling companies, these challenges aren&rsquo;t abstract.
             They show up in every load that arrives and every shift on the sorting floor.
           </p>
         </ChapterHeading>

@@ -30,10 +30,10 @@ export default function Hero() {
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <a
-              href="#problem"
+              href="#solution"
               className="inline-flex min-h-12 items-center rounded-full bg-ember px-6 font-semibold text-ink transition-transform hover:-translate-y-0.5"
             >
-              Read the story
+              Our Solution
             </a>
             <a
               href="#contact"
