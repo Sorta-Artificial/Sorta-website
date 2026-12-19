@@ -21,7 +21,7 @@ export default function Hero() {
             AI-powered plastic sorting
           </p>
           <h1 className="mt-5 font-display text-5xl leading-[1.02] font-medium sm:text-7xl">
-            Every plastic, <span className="text-ember">in its place.</span>
+            Sorta, <span className="text-ember">knows.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-paper/75">
             Every piece of plastic has a story, and Sorta makes sure it ends in the right place.

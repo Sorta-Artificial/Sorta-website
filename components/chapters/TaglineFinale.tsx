@@ -3,11 +3,11 @@
 // Without scroll-driven animation support (or with reduced motion), it simply reads in place.
 
 const words = [
-  { text: "Every", accent: false, x: "-22vw", y: "-3rem", r: "-12deg" },
-  { text: "plastic,", accent: false, x: "18vw", y: "-4rem", r: "10deg" },
-  { text: "in", accent: true, x: "-24vw", y: "9rem", r: "20deg" },
-  { text: "its", accent: true, x: "4vw", y: "12rem", r: "-16deg" },
-  { text: "place.", accent: true, x: "22vw", y: "6rem", r: "8deg" },
+ // { text: "Every", accent: false, x: "-22vw", y: "-3rem", r: "-12deg" },
+  { text: "Sorta,", accent: false, x: "18vw", y: "-4rem", r: "10deg" },
+  { text: "knows", accent: true, x: "-24vw", y: "9rem", r: "20deg" },
+  //{ text: "its", accent: true, x: "4vw", y: "12rem", r: "-16deg" },
+  //{ text: "place.", accent: true, x: "22vw", y: "6rem", r: "8deg" },
 ];
 
 // Unsorted dots on the left converge into two clean streams on the right.
@@ -20,7 +20,7 @@ export default function TaglineFinale() {
 
       <div className="relative mx-auto max-w-7xl px-5 text-center sm:px-8">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-paper/70">
-          The whole story, in four words
+          The whole story, in two words
         </p>
 
         <h2 id="tagline-title" className="mt-8 font-display text-5xl leading-[1.05] font-medium sm:text-7xl lg:text-8xl">
